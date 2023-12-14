@@ -19,9 +19,7 @@ build() {
 }
 
 package() {
-	cd "$srcdir/$pkgname-$pkgver"
-	install -Dm755 shadowtube "$pkgdir/usr/bin/shadowtube"
-	install -Dm644 LICENSE.txt "$pkgdir/usr/share/licenses/$pkgname/LICENSE.txt"
-	install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
-	install -Dm644 settings.json "$pkgdir/etc/shadowtube/settings.json"
+	mkdir -p "${pkgdir}/usr/bin"
+	cp "${srcdir}/fzd" "${pkgdir}/usr/bin/fzd"
+	chmod +x "${pkgdir}/usr/bin/fzd"
 }
