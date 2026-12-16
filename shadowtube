@@ -161,7 +161,7 @@ def video(video_id):
 					print(f"[\033[1m-\033[0m] [{str(analyses)}/8]", end=" ")
 				geoip()
 				attempts += 1
-			## TO-DO: evolve throttle detection
+			## TODO: Evolve throttle detection
 			video_response = tor_session().get(video_url)
 			if re.search(r"googleusercontent.com/videoplayback", video_response.content.decode("utf-8")):
 				print("╰──\033[1m⚠\033[0m Throttling")
