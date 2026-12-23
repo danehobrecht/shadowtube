@@ -102,13 +102,14 @@ def tor_validate():
 
 def status(attempts, accessed):
 	print("\nStatus:", end=" ")
-	messages = {
-		0: "N/A (Insufficient analysis time)",
-		accessed == 0: "Alarming",
-		accessed < attempts: "Questionable",
-		accessed == attempts: "Healthy"
-	}
-	print(messages.get(True, "N/A (Resolution error)"))
+	if attempts == 0:
+		print("N/A (Insufficient analysis time)")
+	elif accessed == 0:
+		print("Alarming")
+	elif accessed < attempts:
+		print("Questionable")
+	else:
+		print("Healthy")
 
 def geoip():
 	try:
@@ -151,7 +152,7 @@ def video(video_id):
 			print(f'\nTitle: "{title}"\nVideo URL: {video_url}\n\nInterrupt (CTRL+C) to conclude the session\n')
 		while analyses < cycles:
 			search_response = tor_session().get("https://www.youtube.com/results?search_query=" + "+".join(title.split())).text
-			if search_response.find('"title":{"cycles":[{"text":"') >= 0:
+			if search_response.find('"title":{"runs":[{"text":"') >= 0:
 				if search_response.find(title) >= 0:
 					analyses += 1
 					accessed += 1
